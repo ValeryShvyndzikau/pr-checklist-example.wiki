@@ -17,17 +17,17 @@ The proposed log structure will consist of the following fields:
 - `correlationId`: A unique identifier for the correlation of the log messages across different services and systems.
 - `callerId`: The identifier of the caller of the log message (e.g., function name, API endpoint, or user ID).
 - `message`: The message of the log.
-- `payload`: Any additional information that could be useful to understand the log context.
-- `error`: An error object that may be associated with the log message.
+- `payload?`: Any additional information that could be useful to understand the log context.
+- `error?`: An error object that may be associated with the log message.
 - `context`:
   - `system`: The name of the system generating the log message.
   - `service`: The name of the service generating the log message (TBD)
   - `functionName`: The name of the function or method generating the log message.
   - `region`: The region where the log message was generated.
   - `environment`: The environment where the log message was generated (e.g., Lab, PP, Prod, etc)
-  - `tenantId`: The identifier of the tenant (if applicable).
-  - `orderId`: The identifier of the order (if applicable).
-  - `myCustomField`: Any custom field depending on the workload, context, etc.
+  - `tenantId?`: The identifier of the tenant (if applicable).
+  - `orderId?`: The identifier of the order (if applicable).
+  - `myCustomField?`: Any custom field depending on the workload, context, etc.
 
 ```typescript
 interface LogMessage {
