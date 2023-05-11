@@ -9,7 +9,8 @@ Our organization consists of multiple development teams working on various proje
 
 ## Decision
 
-We have decided to adopt a common log structure across all teams. The proposed log structure will consist of the following fields:
+We have decided to start adopting a common log structure across BUY teams (with envision to make it wider).
+The proposed log structure will consist of the following fields:
 
 - `level`: The severity level of the log message (e.g., `DEBUG`, `INFO`, `WARN`, `ERROR`).
 - `timestamp`: The timestamp of the log message.
