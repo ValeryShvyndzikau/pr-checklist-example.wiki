@@ -66,4 +66,4 @@ We will provide guidelines and documentation for how to use this log structure a
 - Some teams may have specific requirements or use cases that are not fully supported by the common log structure, which may require additional customization.
 
 ## Implementation Details
-<TBD>
+TBD
