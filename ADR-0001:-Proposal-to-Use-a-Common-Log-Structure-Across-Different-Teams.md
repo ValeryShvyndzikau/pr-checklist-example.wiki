@@ -6,32 +6,41 @@ Our organization consists of multiple development teams working on various proje
 
 We have decided to adopt a common log structure across all teams. The proposed log structure will consist of the following fields:
 
-- Timestamp: The timestamp of the log message
-- Log Level: The severity of the log message (e.g., DEBUG, INFO, WARN, ERROR, FATAL)
-- Component: The name of the component or service that generated the log message
-- Message: The log message content
-- Trace ID: A unique identifier that links related log messages together
-- Correlation ID: A unique identifier that links a log message to a specific request or operation
-- User ID: The ID of the user associated with the log message (if applicable)
+- `level`: The severity level of the log message (e.g., `DEBUG`, `INFO`, `WARN`, `ERROR`).
+- `timestamp`: The timestamp of the log message.
+- `correlationId`: A unique identifier for the correlation of the log messages across different services and systems.
+- `callerId`: The identifier of the caller of the log message (e.g., function name, API endpoint, or user ID).
+- `message`: The message of the log.
+- `payload`: Any additional information that could be useful to understand the log context.
+- `error`: An error object that may be associated with the log message.
+- `context`:
+  - `system`: The name of the system generating the log message.
+  - `component`: The name of the component generating the log message (TBD)
+  - `functionName`: The name of the function or method generating the log message.
+  - `region`: The region where the log message was generated.
+  - `environment`: The environment where the log message was generated (e.g., Lab, PP, Prod, etc)
+  - `tenantId`: The identifier of the tenant (if applicable).
+  - `orderId`: The identifier of the order (if applicable).
+  - `myCustomField`: Any custom field depending on the workload, context, etc.
 
 ```typescript
 interface LogMessage {
-  level: 'DEBUG' | 'INFO' | 'WARN' | 'ERROR'; // The severity of the log message
-  timestamp: string; // The timestamp of the log message
-  correlationId: string; // A unique identifier for the correlation of the log messages across different services and systems
-  callerId: string; // The identifier of the caller of the log message (e.g., function name, API endpoint, or user ID)
-  message: string; // The message of the log
-  payload?: any; // Any additional information that could be useful to understand the log context
-  error?: Error; // An error object that may be associated with the log message
-  context: { // The context in which the log message was generated
-    system: string; // The name of the system generating the log message
-    component: string; // The name of the component generating the log message
-    functionName: string; // The name of the function or method generating the log message
-    region: string; // The region where the log message was generated
-    environment: string; // The environment where the log message was generated (e.g., Lab, PP, Prod, etc)
-    tenantId?: string; // The identifier of the tenant (if applicable)
-    orderId?: string; // The identifier of the order (if applicable)
-    myCustomField?: any; // Any custom field depending on the workload, context, etc.
+  level: 'DEBUG' | 'INFO' | 'WARN' | 'ERROR';
+  timestamp: string;
+  correlationId: string;
+  callerId: string;
+  message: string;
+  payload?: unknown;
+  error?: Error;
+  context: {
+    system: string; // TBD
+    component: string; // IDs or/and constant name (e.g. id from component platform)
+    functionName: string;
+    region: string;
+    environment: string;
+    tenantId?: string;
+    orderId?: string;
+    myCustomField?: unknown;
   }
 }
 ```
