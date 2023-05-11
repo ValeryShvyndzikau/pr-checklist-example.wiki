@@ -14,6 +14,17 @@ We have decided to adopt a common log structure across all teams. The proposed l
 - Correlation ID: A unique identifier that links a log message to a specific request or operation
 - User ID: The ID of the user associated with the log message (if applicable)
 
+```typescript
+interface LogMessage {
+  timestamp: string;
+  logLevel: string;
+  component: string;
+  message: string;
+  traceId: string;
+  correlationId: string;
+  userId?: string;
+}
+
 We will provide guidelines and documentation for how to use this log structure and the recommended logging libraries and tools to use across different programming languages and platforms.
 
 ## Consequences
