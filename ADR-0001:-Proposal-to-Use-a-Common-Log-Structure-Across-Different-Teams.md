@@ -16,13 +16,24 @@ We have decided to adopt a common log structure across all teams. The proposed l
 
 ```typescript
 interface LogMessage {
+  level: 'DEBUG' | 'INFO' | 'WARN' | 'ERROR;
   timestamp: string;
-  logLevel: string;
-  component: string;
+  correltionId: string;
+  callerId: string; 
   message: string;
-  traceId: string;
-  correlationId: string;
-  userId?: string;
+  payload?: any;
+  error?: Error;
+  context: {
+    system: string; // 'Esntial'
+    component: string; // TBD, component-station id or/and some readable name that is consistent  
+    functionName: string;
+    region: string;
+    environment: string;
+    tenantId?: strig; // Nice to have when possible
+    orderId?: string; // Nice to have when possible
+    myCustomField: any;
+  }
+
 }
 ```
 We will provide guidelines and documentation for how to use this log structure and the recommended logging libraries and tools to use across different programming languages and platforms.
