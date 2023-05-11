@@ -15,7 +15,7 @@ We have decided to adopt a common log structure across all teams. The proposed l
 - `error`: An error object that may be associated with the log message.
 - `context`:
   - `system`: The name of the system generating the log message.
-  - `component`: The name of the component generating the log message (TBD)
+  - `service`: The name of the service generating the log message (TBD)
   - `functionName`: The name of the function or method generating the log message.
   - `region`: The region where the log message was generated.
   - `environment`: The environment where the log message was generated (e.g., Lab, PP, Prod, etc)
@@ -34,7 +34,7 @@ interface LogMessage {
   error?: Error;
   context: {
     system: string; // TBD
-    component: string; // IDs or/and constant name (e.g. id from component platform)
+    service: string; // IDs or/and constant name (e.g. id from component platform)
     functionName: string;
     region: string;
     environment: string;
