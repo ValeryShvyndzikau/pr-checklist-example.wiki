@@ -31,7 +31,7 @@ interface LogMessage {
     environment: string;
     tenantId?: strig; // Nice to have when possible
     orderId?: string; // Nice to have when possible
-    myCustomField: any;
+    myCustomField?: any; // Any custom field depending on workload, context, etc.
   }
 
 }
