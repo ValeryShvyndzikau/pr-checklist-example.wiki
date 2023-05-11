@@ -16,24 +16,23 @@ We have decided to adopt a common log structure across all teams. The proposed l
 
 ```typescript
 interface LogMessage {
-  level: 'DEBUG' | 'INFO' | 'WARN' | 'ERROR;
-  timestamp: string;
-  correltionId: string;
-  callerId: string; 
-  message: string;
-  payload?: any;
-  error?: Error;
-  context: {
-    system: string; // 'Esntial'
-    component: string; // TBD, component-station id or/and some readable name that is consistent  
-    functionName: string;
-    region: string;
-    environment: string;
-    tenantId?: strig; // Nice to have when possible
-    orderId?: string; // Nice to have when possible
-    myCustomField?: any; // Any custom field depending on workload, context, etc.
+  level: 'DEBUG' | 'INFO' | 'WARN' | 'ERROR'; // The severity of the log message
+  timestamp: string; // The timestamp of the log message
+  correlationId: string; // A unique identifier for the correlation of the log messages across different services and systems
+  callerId: string; // The identifier of the caller of the log message (e.g., function name, API endpoint, or user ID)
+  message: string; // The message of the log
+  payload?: any; // Any additional information that could be useful to understand the log context
+  error?: Error; // An error object that may be associated with the log message
+  context: { // The context in which the log message was generated
+    system: string; // The name of the system generating the log message
+    component: string; // The name of the component generating the log message
+    functionName: string; // The name of the function or method generating the log message
+    region: string; // The region where the log message was generated
+    environment: string; // The environment where the log message was generated (e.g., Lab, PP, Prod, etc)
+    tenantId?: string; // The identifier of the tenant (if applicable)
+    orderId?: string; // The identifier of the order (if applicable)
+    myCustomField?: any; // Any custom field depending on the workload, context, etc.
   }
-
 }
 ```
 We will provide guidelines and documentation for how to use this log structure and the recommended logging libraries and tools to use across different programming languages and platforms.
