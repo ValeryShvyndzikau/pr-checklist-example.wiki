@@ -1,3 +1,8 @@
+Date: May 11th, 2023
+
+## Status
+Draft
+
 ## Context
 
 Our organization consists of multiple development teams working on various projects, and each team currently uses their own logging format for their applications. This has resulted in inconsistencies and difficulties in correlating logs across different teams and applications. To address this problem, we are considering the proposal to use a common log structure across all teams.
@@ -60,6 +65,5 @@ We will provide guidelines and documentation for how to use this log structure a
 - There may be some upfront effort required for teams to adopt the common log structure and update their logging libraries and tools.
 - Some teams may have specific requirements or use cases that are not fully supported by the common log structure, which may require additional customization.
 
-## Status
-
-This decision is approved and will be communicated to all teams and stakeholders. We will provide additional resources and support to help teams adopt the common log structure in a timely and effective manner.
+## Implementation Details
+<TBD>
