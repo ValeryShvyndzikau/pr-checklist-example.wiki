@@ -24,7 +24,7 @@ interface LogMessage {
   correlationId: string;
   userId?: string;
 }
-
+```
 We will provide guidelines and documentation for how to use this log structure and the recommended logging libraries and tools to use across different programming languages and platforms.
 
 ## Consequences
