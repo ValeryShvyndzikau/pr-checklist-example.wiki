@@ -52,21 +52,20 @@ interface LogMessage {
   }
 }
 ```
-We will provide guidelines and documentation for how to use this log structure and the recommended logging libraries and tools to use across different programming languages and platforms.
 
 ## Consequences
 
 ### Pros
 
-- A common log structure will make it easier to search, filter, and analyze logs across different teams and applications.
-- Correlating logs from multiple services and systems will be simpler, reducing the time and effort required for debugging and troubleshooting.
-- Teams can benefit from insights from log analytics tools and platforms that rely on common log structures.
-- Teams can collaborate more effectively by sharing log data with a common format and understanding.
+- A common log structure will make it easier to search, filter, and analyze logs across different teams and applications
+- Correlating logs from multiple services and systems will be simpler, reducing the time and effort required for debugging and troubleshooting
+- Teams can benefit from insights from log analytics tools and platforms that rely on common log structures
+- Teams can collaborate more effectively by sharing log data with a common format and understanding
 
 ### Cons
 
-- There may be some upfront effort required for teams to adopt the common log structure and update their logging libraries and tools.
-- Some teams may have specific requirements or use cases that are not fully supported by the common log structure, which may require additional customization.
+- There may be some upfront effort required for teams to adopt the common log structure and update their logging libraries and tools
+- Some teams may have specific requirements or use cases that are not fully supported by the common log structure, which may require additional customization
 
 ## Implementation Details
 TBD
