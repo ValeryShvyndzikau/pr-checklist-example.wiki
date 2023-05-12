@@ -20,14 +20,16 @@ The proposed log structure will consist of the following fields:
 - `payload?`: Any additional information that could be useful to understand the log context.
 - `error?`: An error object that may be associated with the log message.
 - `context`:
-  - `system`: The name of the system generating the log message.
-  - `service`: The name of the service generating the log message (TBD)
+  - `system`: The name of the system generating the log message
+  - `service`: The name of the service generating the log message (TBD DevDash CI:ID + Component name)
   - `functionName`: The name of the function or method generating the log message.
-  - `region`: The region where the log message was generated.
+  - `region`: The region where the log message was generated
   - `environment`: The environment where the log message was generated (e.g., Lab, PP, Prod, etc)
-  - `tenantId?`: The identifier of the tenant (if applicable).
-  - `orderId?`: The identifier of the order (if applicable).
-  - `myCustomField?`: Any custom field depending on the workload, context, etc.
+  - `tenantId?`: The identifier of the tenant (if applicable)
+  - `orderId?`: The identifier of the order (if applicable)
+  - `xrayTraceId?`: The X-Ray trace identifier (if applicable)
+  - `myCustomField?`: Any custom field depending on the workload, context (if needed)
+
 
 ```typescript
 interface LogMessage {
