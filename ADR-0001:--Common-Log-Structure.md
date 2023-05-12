@@ -5,19 +5,19 @@ Draft
 
 ## Context
 
-An organization consists of multiple development teams working on various projects, and each team currently uses their own logging format for their applications. This has resulted in inconsistencies and difficulties in correlating logs across different teams and applications. To address this problem, we are considering the proposal to use a common log structure across all teams.
+An organization consists of multiple development teams working on various projects and workloads, and each team currently uses their own logging format for their applications. This has resulted in inconsistencies and difficulties in correlating logs across different teams and applications. To address this problem, we are considering the proposal to use a common log structure across wide range of the teams.
 
 ## Decision
 
 We have decided to start adopting a common log structure across BUY teams (with envision to make it wider).
 The proposed log structure will consist of the following fields:
 
-- `level`: The severity level of the log message (e.g., `DEBUG`, `INFO`, `WARN`, `ERROR`).
-- `timestamp`: The timestamp of the log message.
-- `correlationId`: A unique identifier for the correlation of the log messages across different services and systems.
-- `callerId`: The identifier of the caller of the log message (e.g., function name, API endpoint, or user ID).
+- `level`: The severity level of the log message (e.g., `DEBUG`, `INFO`, `WARN`, `ERROR`)
+- `timestamp`: The timestamp of the log message
+- `correlationId`: A unique identifier for the correlation of the log messages across different services and systems
+- `callerId`: The identifier of the caller the current process
 - `message`: The message of the log.
-- `payload?`: Any additional information that could be useful to understand the log context.
+- `payload?`: Any additional information that could be useful to understand the log context
 - `error?`: An error object that may be associated with the log message.
 - `context`:
   - `system`: The name of the system generating the log message
@@ -38,7 +38,7 @@ interface LogMessage {
   correlationId: string;
   callerId: string;
   message: string;
-  payload?: unknown;
+  payload?: any;
   error?: Error;
   context: {
     system: string; // TBD
@@ -48,7 +48,7 @@ interface LogMessage {
     environment: string;
     tenantId?: string;
     orderId?: string;
-    myCustomField?: unknown;
+    myCustomField?: any;
   }
 }
 ```
